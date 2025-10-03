@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiieee!!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+    <h2>Will you play badminton with me?</h2>
+    <div class="gif">
+    </div>
+    <div class="btn_box">
+    <button class="no">No</button>
+    <button class="yes">Yes</button>
+    
+
+        <h2 class="new-text" style="display:none;">Yayyy!! Lets Play at 8</h2>
+        <div class="gif new-img" style="display:none; background-image: url('hehe.gif');"></div>
+
+        <h3 class="new-text-2" style="display:none;">Okayyy?</h3>
+        </div>
+    </div>
+
+
+  <script>
+  const noBtn = document.querySelector(".no");
+const yesBtn = document.querySelector(".yes");
+const question = document.querySelector("h2");
+const oldImg = document.querySelector(".gif");
+const btnBox = document.querySelector(".btn_box");
+const container = document.querySelector(".container");
+
+// bounce effect for "No"
+let toggle = false;
+noBtn.addEventListener("click", () => {
+  if (toggle) {
+    noBtn.style.transform = "translateY(0px)";
+  } else {
+    noBtn.style.transform = "translateY(100px)";
+  }
+  toggle = !toggle;
+});
+
+// when "Yes" is clicked → hide old things, show new
+yesBtn.addEventListener("click", () => {
+  noBtn.style.display = "none";      
+  yesBtn.style.display = "none";     
+  question.style.display = "none";   
+  oldImg.style.display = "none";     
+  btnBox.style.display = "none";     
+
+  // new text + new gif
+  const newText = document.createElement("h2");
+  newText.innerText = "Yayyy!! Lets Play at 8";
+  newText.style.color = "rgb(255, 61, 93)";
+  container.appendChild(newText);
+
+  const newImg = document.createElement("div");
+  newImg.classList.add("gif");
+  newImg.style.backgroundImage = "url('hehe.gif')";
+  container.appendChild(newImg);
+
+  // "Okayyy?" text
+  const okText = document.createElement("h3");
+  okText.innerText = "Okayyy?";
+  okText.style.marginTop = "20px";
+  okText.style.color = "rgb(255, 61, 93)";
+  container.appendChild(okText);
+
+  // new buttons wrapper
+  const newBtnBox = document.createElement("div");
+  newBtnBox.style.display = "flex";
+  newBtnBox.style.justifyContent = "center";
+  newBtnBox.style.gap = "25px";
+  newBtnBox.style.marginTop = "20px";
+
+  // yessss button
+  const btn1 = document.createElement("button");
+  btn1.innerText = "yessss";
+  btn1.style.height = "50px";
+  btn1.style.width = "120px";
+  btn1.style.backgroundColor = "rgb(255, 61, 93)";
+  btn1.style.fontSize = "1rem";
+  btn1.style.color = "white";
+  btn1.style.border = "none";
+  btn1.style.borderRadius = "25px";
+
+  // no at 8.30 button
+  const btn2 = document.createElement("button");
+  btn2.innerText = "No at 8.30";
+  btn2.style.height = "50px";
+  btn2.style.width = "120px";
+  btn2.style.backgroundColor = "rgb(255, 61, 93)";
+  btn2.style.fontSize = "1rem";
+  btn2.style.color = "white";
+  btn2.style.border = "none";
+  btn2.style.borderRadius = "25px";
+
+  // add both to wrapper
+  newBtnBox.appendChild(btn1);
+  newBtnBox.appendChild(btn2);
+  container.appendChild(newBtnBox);
+
+  // 👉 yessss button action
+  btn1.addEventListener("click", () => {
+    newText.style.display = "none";
+    newImg.style.display = "none";
+    okText.style.display = "none";
+    newBtnBox.style.display = "none";
+
+    const finalText = document.createElement("h2");
+    finalText.innerText = "Okayyyy!!!";
+    finalText.style.color = "rgb(255, 61, 93)";
+    finalText.style.marginTop = "20px";
+    container.appendChild(finalText);
+
+    const finalGif = document.createElement("div");
+    finalGif.classList.add("gif");
+    finalGif.style.backgroundImage = "url('thumbs-up.gif')"; // replace with your gif
+    finalGif.style.width = "250px";
+    finalGif.style.height = "250px";
+    finalGif.style.margin = "20px auto";
+    finalGif.style.backgroundSize = "cover";
+    finalGif.style.backgroundPosition = "center";
+    container.appendChild(finalGif);
+  });
+
+  // 👉 No at 8.30 button action
+  btn2.addEventListener("click", () => {
+    newText.style.display = "none";
+    newImg.style.display = "none";
+    okText.style.display = "none";
+    newBtnBox.style.display = "none";
+
+    const sadText = document.createElement("h2");
+    sadText.innerText = "Noo come at 8 pls😂";
+    sadText.style.color = "rgb(255, 61, 93)";
+    sadText.style.marginTop = "20px";
+    container.appendChild(sadText);
+
+    const sadGif = document.createElement("div");
+    sadGif.classList.add("gif");
+    sadGif.style.backgroundImage = "url('thanks.gif')"; // replace with your gif
+    sadGif.style.width = "250px";
+    sadGif.style.height = "250px";
+    sadGif.style.margin = "20px auto";
+    sadGif.style.backgroundSize = "cover";
+    sadGif.style.backgroundPosition = "center";
+    container.appendChild(sadGif);
+  });
+});
+
+</script>
+
+</body>
+</html>
